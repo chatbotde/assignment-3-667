@@ -1,0 +1,121 @@
+[Start]
+   |
+   v
+[Print Header: "ASSIGNMENT 3: CORRECTED COMPOUND HELICOPTER"]
+   |
+   v
+[-- Configuration --]
+   |
+   v
+[Define Airfoils: naca0012, naca23012, naca2412]
+   |
+   v
+[Define Blades: blade_main, blade_tail]
+   |
+   v
+[Define Rotors: main_rotor, tail_rotor]
+   |
+   v
+[Define Lifting Surfaces: wing, h_stab, v_stab]
+   |
+   v
+[Print Configuration Details]
+   |
+   v
+[-- Main Rotor Tip Speed Check --]
+   |
+   v
+[Calculate Tip Speed and Max Mach Number]
+   |
+   v
+<Ma_max >= Ma_limit?>
+   |-- Yes --> [Print Warning & Adjust Main Rotor Speed]
+   |
+   +-- No --> [Continue]
+   |
+   v
+[-- Trim Calculation --]
+   |
+   v
+[Print Header: "TRIM AT 200 KM/H, 2000m AMSL"]
+   |
+   v
+[Initialize Helicopter object 'heli_trim']
+   |
+   v
+[Add Lifting Surfaces to 'heli_trim']
+   |
+   v
+[Print Weight Check Details]
+   |
+   v
+[Initialize ForwardFlight simulation 'ff']
+   |
+   v
+[Perform Trim Calculation: ff.trim()]
+   |
+   v
+<Trim Solution Found?>
+   |-- Yes --> [Print Trim Solution (θ₀, θ₁c, θ₁s, β₀)]
+   |           |
+   |           v
+   |           [Compute Rotor Forces & Tail Rotor Trim]
+   |           |
+   |           v
+   |           [Print Tail Rotor Collective]
+   |
+   +-- No --> [Continue]
+   |
+   v
+[-- Mission Execution --]
+   |
+   v
+[Define 'run_mission' function]
+   |
+   v
+[Define base configuration 'config']
+   |
+   v
+[Define Mission A segments]
+   |
+   v
+[Execute run_mission("A: Troop Drop")]
+   |
+   v
+[Define Mission B config and segments]
+   |
+   v
+[Execute run_mission("B: Troop Pickup")]
+   |
+   v
+[Define Mission C segments]
+   |
+   v
+[Execute run_mission("C: Fuel Test")]
+   |
+   v
+[Define Mission D segments]
+   |
+   v
+[Execute run_mission("D: Power Test")]
+   |
+   v
+[-- Results Summary --]
+   |
+   v
+[Print Header: "RESULTS SUMMARY"]
+   |
+   v
+[Print Success/Failure for Mission A]
+   |
+   v
+[Print Success/Failure for Mission B]
+   |
+   v
+[Print Success/Failure for Mission C]
+   |
+   v
+[Print Success/Failure for Mission D]
+   |
+   v
+[End]

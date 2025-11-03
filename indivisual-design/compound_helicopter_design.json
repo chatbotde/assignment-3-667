@@ -1,0 +1,106 @@
+{
+  "main_rotor": {
+    "description": "Main lift rotor optimized for hover and low-speed flight",
+    "role": "Primary lift generation, hover capability",
+    "radius_m": 7.5,
+    "rpm": 320,
+    "num_blades": 2,
+    "airfoil": "NACA 0012 modified",
+    "chord_root_m": 0.50,
+    "chord_tip_m": 0.28,
+    "twist_root_deg": 16,
+    "twist_tip_deg": -2,
+    "root_cutout_m": 0.8,
+    "tip_mach_limit": 0.85,
+    "solidity": 0.070
+  },
+  "tail_rotor": {
+    "description": "Anti-torque tail rotor",
+    "role": "Yaw control and torque balance",
+    "radius_m": 1.8,
+    "rpm": 1600,
+    "num_blades": 2,
+    "airfoil": "NACA 0012",
+    "chord_root_m": 0.16,
+    "chord_tip_m": 0.10,
+    "twist_root_deg": 10,
+    "twist_tip_deg": 0,
+    "root_cutout_m": 0.18,
+    "power_fraction": 0.12
+  },
+  "pusher_propeller": {
+    "description": "Pusher propeller for high-speed cruise",
+    "role": "Forward thrust for high-speed flight",
+    "radius_m": 1.4,
+    "rpm": 2400,
+    "num_blades": 2,
+    "airfoil": "Propeller airfoil",
+    "chord_root_m": 0.20,
+    "chord_tip_m": 0.08,
+    "twist_deg": 25,
+    "root_cutout_m": 0.14
+  },
+  "wings": {
+    "description": "Fixed wings for rotor unloading at high speed",
+    "role": "Lift generation at high forward speeds",
+    "span_m": 8.0,
+    "chord_root_m": 1.2,
+    "chord_tip_m": 1.0,
+    "twist_root_deg": 5.0,
+    "twist_tip_deg": -1.0,
+    "area_m2": 8.8,
+    "aspect_ratio": 7.27,
+    "airfoil": "NACA 23012",
+    "incidence_deg": 2,
+    "dihedral_deg": 5
+  },
+  "mass_breakdown": {
+    "mtow_kg": 3800,
+    "fuel_kg": 500,
+    "payload_kg": 700,
+    "crew_kg": 140,
+    "main_rotor_kg": 300,
+    "tail_rotor_kg": 55,
+    "pusher_prop_kg": 40,
+    "wings_kg": 120,
+    "fuselage_kg": 450,
+    "landing_gear_kg": 90,
+    "engines_kg": 350,
+    "systems_kg": 220,
+    "structure_kg": 300,
+    "empty_weight_kg": 1925,
+    "operating_empty_kg": 2065
+  },
+  "dimensions": {
+    "length_m": 18.5,
+    "height_m": 4.8,
+    "width_m": 2.8,
+    "main_rotor_diameter_m": 15.0,
+    "tail_rotor_diameter_m": 3.6
+  },
+  "performance": {
+    "hover_sl": {
+      "thrust_N": 56474.8113146637,
+      "power_kW": 1032.2793674130917
+    },
+    "hover_3500m": {
+      "thrust_N": 39796.4677999026,
+      "power_kW": 727.4229280176849
+    },
+    "forward_180kmh": {
+      "thrust_N": 63871.05083323528,
+      "power_kW": -3129.2412067165
+    },
+    "disk_loading_N_m2": 248.80956071725475,
+    "tip_speed_ms": 284.83773392547454
+  },
+  "requirements": {
+    "max_takeoff_altitude_m": 3500,
+    "desired_top_speed_kmh": 400,
+    "service_ceiling_m": 5000,
+    "range_km": 500,
+    "payload_persons": 10,
+    "person_mass_kg": 70,
+    "total_payload_kg": 700
+  }
+}

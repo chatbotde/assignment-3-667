@@ -1,0 +1,254 @@
+This file contains flowcharts for the main algorithms in `forward_flight_sim.py`.
+
+============================================================
+Flowchart for: get_all_surface_forces()
+============================================================
+
+[Start]
+   |
+   v
+[Input: alpha_fus (optional fuselage angle of attack)]
+   |
+   v
+[Get helicopter speed V]
+   |
+   v
+< V < 5 m/s ? >
+   |-- Yes --> [Return dictionary with all zeros]
+   |
+   +-- No --> [Continue]
+   |
+   v
+[Get air density rho at current altitude]
+   |
+   v
+[Set fuselage angle of attack 'alpha']
+   |
+   v
+[Initialize total forces (Fx, Fy, Fz) and moments (Mx, My, Mz) to 0]
+   |
+   v
+[FOR each 'surface' in helicopter.lifting_surfaces]
+   |
+   |--> [Calculate surface's aerodynamic forces & moments]
+   |   |
+   |   v
+   |   [Get surface's position (x, y, z) relative to CG]
+   |   |
+   |   v
+   |   < Is surface.orientation 'horizontal'? >
+   |      |-- Yes --> [Process as Wing/H-Stab]
+   |      |           |
+   |      |           v
+   |      |           [Add drag to total_Fx]
+   |      |           |
+   |      |           v
+   |      |           [Add lift to total_Fz]
+   |      |           |
+   |      |           v
+   |      |           [Add pitching moment to total_My]
+   |      |           |
+   |      |           v
+   |      |           [Add rolling moment to total_Mx]
+   |      |
+   |      +-- No --> [Process as V-Stab]
+   |                 |
+   |                 v
+   |                 [Add drag to total_Fx]
+   |                 |
+   |                 v
+   |                 [Add side force to total_Fy]
+   |                 |
+   |                 v
+   |                 [Add yawing moment to total_Mz]
+   |                 |
+   |                 v
+   |                 [Add rolling moment to total_Mx]
+   |
+   +----< [End FOR loop]
+   |
+   v
+[Return dictionary of total forces, moments, and per-surface breakdown]
+   |
+   v
+[End]
+
+
+============================================================
+Flowchart for: compute_rotor_forces()
+============================================================
+
+[Start]
+   |
+   v
+[Input: theta_0, theta_1c, theta_1s, beta_0 (rotor controls)]
+   |
+   v
+[Get helicopter & atmospheric parameters (V, omega, rho, etc.)]
+   |
+   v
+[Calculate uniform induced velocity ratio 'lambda_i']
+   |
+   v
+[Initialize accumulators for T, Hx, Hy, Q, Mx, My to 0]
+   |
+   v
+[FOR each azimuth position 'psi' in psi_array]
+   |
+   |--> [FOR each radial station 'r' in r_array]
+   |   |
+   |   |--> [Calculate non-uniform induced velocity 'v_i']
+   |   |   |
+   |   |   v
+   |   |   [Calculate blade flapping velocity 'beta_dot']
+   |   |   |
+   |   |   v
+   |   |   [Calculate perpendicular (Up) and tangential (Ut) velocity at blade element]
+   |   |   |
+   |   |   v
+   |   |   [Calculate resultant velocity U_R and inflow angle phi]
+   |   |   |
+   |   |   v
+   |   |   [Calculate total blade pitch 'theta_total' (geometric + control)]
+   |   |   |
+   |   |   v
+   |   |   [Calculate local angle of attack 'alpha']
+   |   |   |
+   |   |   v
+   |   |   [Get Lift (Cl) and Drag (Cd) coefficients from airfoil data]
+   |   |   |
+   |   |   v
+   |   |   [Calculate elemental lift (dL) and drag (dD)]
+   |   |   |
+   |   |   v
+   |   |   [Calculate elemental thrust (dT), in-plane force (dH), and torque (dQ)]
+   |   |   |
+   |   |   v
+   |   |   [Accumulate dT, dH (resolved into dHx, dHy), dQ, and hub moments (dMx, dMy)]
+   |   |
+   |   +----< [End inner FOR loop]
+   |
+   +----< [End outer FOR loop]
+   |
+   v
+[Average the accumulated totals over the number of azimuth sections]
+   |
+   v
+[Return averaged T, Hx, Hy, Q, Mx, My]
+   |
+   v
+[End]
+
+
+============================================================
+Flowchart for: trim()
+============================================================
+
+[Start]
+   |
+   v
+[Print trim header and initial conditions]
+   |
+   v
+[Calculate and print forces from non-rotor surfaces (wing, stabs)]
+   |
+   v
+[Calculate required rotor thrust T_req to balance weight and surface lift]
+   |
+   v
+[Set initial guess for control angles (theta_0, theta_1c, theta_1s)]
+   |
+   v
+[Estimate initial coning angle beta_0]
+   |
+   v
+[Initialize Levenberg-Marquardt parameters (damping, max_iters) and best solution tracking]
+   |
+   v
+[Define helper function 'compute_res_and_error' to get residuals (T-T_req, Mx, My) and a single scaled error value]
+   |
+   v
+[FOR iteration from 0 to max_iters]
+   |
+   |--> [Calculate residuals and error for current 'theta' vector]
+   |   |
+   |   v
+   |   [If current error is the best so far, save 'theta' and 'beta_0']
+   |   |
+   |   v
+   |   < Are all residuals within tolerance? >
+   |      |-- Yes --> [Print "CONVERGED", calculate tail trim, and RETURN solution]
+   |      |
+   |      +-- No --> [Continue]
+   |      |
+   |      v
+   |      < Has solution stalled (no improvement)? >
+   |         |-- Yes --> [Print "Stalled" and BREAK loop]
+   |         |
+   |         +-- No --> [Continue]
+   |         |
+   |         v
+   |         [Numerically compute Jacobian matrix 'J' (how residuals change with controls)]
+   |         |
+   |         v
+   |         [Solve Levenberg-Marquardt system: (J^T*J + lambda*I)*delta = -J^T*residual]
+   |         |
+   |         v
+   |         [Use a line search to find an acceptable step 'alpha_try * delta']
+   |         |
+   |         v
+   |         < Was an acceptable step found? >
+   |            |-- Yes --> [Update 'theta', decrease damping]
+   |            |
+   |            +-- No --> [No step found. Take a small gradient step, increase damping]
+   |
+   +----< [End FOR loop]
+   |
+   v
+[If loop finished without converging, return the best solution found]
+   |
+   v
+[Print final results and residuals]
+   |
+   v
+[End]
+
+
+============================================================
+Flowchart for: tail_rotor_trim()
+============================================================
+
+[Start]
+   |
+   v
+[Input: Q_main (main rotor torque)]
+   |
+   v
+[Get yaw moment from other surfaces (like V-stab) via get_all_surface_forces()]
+   |
+   v
+[Calculate net yaw moment Mz_net to be countered by the tail rotor]
+   |
+   v
+[Calculate required tail rotor thrust: T_tail_req = Mz_net / tail_moment_arm]
+   |
+   v
+[Get tail rotor parameters (radius, solidity, blade lift-curve slope 'a')]
+   |
+   v
+[Calculate tail rotor thrust coefficient CT_t]
+   |
+   v
+[Calculate induced velocity 'lambda_i' and forward flight effect 'mu_t']
+   |
+   v
+[Solve simplified blade-element momentum theory equation for collective pitch 'theta_0t']
+   |
+   v
+[Apply small corrections and clip the result to physical limits]
+   |
+   v
+[Return tail rotor collective 'theta_0t' in radians]
+   |
+   v
+[End]

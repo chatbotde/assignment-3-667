@@ -1,0 +1,294 @@
+This file contains flowcharts for the main algorithms in `mission_segments.py`.
+
+============================================================
+Flowchart for: HoverSegment.execute()
+============================================================
+
+[Start]
+   |
+   v
+[Input: helicopter, dt, current_time, current_distance]
+   |
+   v
+[Set helicopter altitude and speed (0) for the segment]
+   |
+   v
+[Initialize segment_time = 0]
+   |
+   v
+[WHILE segment_time < self.duration]
+   |
+   |--> [Calculate actual time step 'dt_actual']
+   |   |
+   |   v
+   |   [Get atmospheric density 'rho']
+   |   |
+   |   v
+   |   [Calculate helicopter weight 'W']
+   |   |
+   |   v
+   |   [Calculate induced velocity 'v_i' for hover]
+   |   |
+   |   v
+   |   [Calculate induced power 'P_induced']
+   |   |
+   |   v
+   |   [Calculate profile power 'P_profile']
+   |   |
+   |   v
+   |   [Calculate total power 'P_total' (with a factor)]
+   |   |
+   |   v
+   |   < P_total > helicopter.power_available()? >
+   |      |-- Yes --> [Return False, "Power limit exceeded"]
+   |      |
+   |      +-- No --> [Continue]
+   |      |
+   |      v
+   |      [Calculate fuel burned for dt_actual]
+   |      |
+   |      v
+   |      < fuel_burned > helicopter.fuel? >
+   |         |-- Yes --> [Return False, "Fuel exhausted"]
+   |         |
+   |         +-- No --> [Continue]
+   |         |
+   |         v
+   |         [Update helicopter.fuel]
+   |         |
+   |         v
+   |         [Append current state (time, alt, fuel, etc.) to self.data]
+   |         |
+   |         v
+   |         [Increment segment_time by dt_actual]
+   |
+   +----< [End WHILE loop]
+   |
+   v
+[Return True, ""]
+   |
+   v
+[End]
+
+
+============================================================
+Flowchart for: VerticalClimbSegment.execute()
+============================================================
+
+[Start]
+   |
+   v
+[Input: helicopter, dt, current_time, current_distance]
+   |
+   v
+[Calculate altitude_change and total segment duration]
+   |
+   v
+[Initialize segment_time = 0]
+   |
+   v
+[WHILE helicopter altitude has not reached target_altitude]
+   |
+   |--> [Calculate actual time step 'dt_actual']
+   |   |
+   |   v
+   |   [Update helicopter altitude based on climb_rate and dt_actual]
+   |   |
+   |   v
+   |   [Calculate power required for vertical climb (P_induced + P_profile)]
+   |   |
+   |   v
+   |   < P_total > helicopter.power_available()? >
+   |      |-- Yes --> [Return False, "Power limit exceeded"]
+   |      |
+   |      +-- No --> [Continue]
+   |      |
+   |      v
+   |      [Calculate and subtract fuel burned]
+   |      |
+   |      v
+   |      < Fuel exhausted? >
+   |         |-- Yes --> [Return False, "Fuel exhausted"]
+   |         |
+   |         +-- No --> [Continue]
+   |         |
+   |         v
+   |         [Append current state to self.data]
+   |         |
+   |         v
+   |         [Increment segment_time]
+   |
+   +----< [End WHILE loop]
+   |
+   v
+[Set helicopter altitude exactly to target_altitude]
+   |
+   v
+[Return True, ""]
+   |
+   v
+[End]
+
+
+============================================================
+Flowchart for: LevelFlightSegment.execute()
+============================================================
+
+[Start]
+   |
+   v
+[Input: helicopter, dt, current_time, current_distance]
+   |
+   v
+[Set helicopter altitude and speed for the segment]
+   |
+   v
+[Calculate ground_speed considering wind]
+   |
+   v
+[Calculate total segment duration]
+   |
+   v
+[Initialize segment_time = 0, distance_covered = 0]
+   |
+   v
+[WHILE distance_covered < self.distance]
+   |
+   |--> [Calculate actual time step 'dt_actual']
+   |   |
+   |   v
+   |   [Calculate rotor thrust 'W_rotor' required (Total Weight - Wing Lift)]
+   |   |
+   |   v
+   |   [Calculate helicopter drag]
+   |   |
+   |   v
+   |   [Calculate total rotor thrust 'T' (vector sum of W_rotor and drag)]
+   |   |
+   |   v
+   |   [Calculate induced power 'P_induced', profile power 'P_profile', and parasite power 'P_parasite']
+   |   |
+   |   v
+   |   [Calculate total power 'P_total']
+   |   |
+   |   v
+   |   < P_total > helicopter.power_available()? >
+   |      |-- Yes --> [Return False, "Power limit exceeded"]
+   |      |
+   |      +-- No --> [Continue]
+   |      |
+   |      v
+   |      [Calculate and subtract fuel burned]
+   |      |
+   |      v
+   |      < Fuel exhausted? >
+   |         |-- Yes --> [Return False, "Fuel exhausted"]
+   |         |
+   |         +-- No --> [Continue]
+   |         |
+   |         v
+   |         [Update distance_covered]
+   |         |
+   |         v
+   |         [Append current state to self.data]
+   |         |
+   |         v
+   |         [Increment segment_time]
+   |
+   +----< [End WHILE loop]
+   |
+   v
+[Return True, ""]
+   |
+   v
+[End]
+
+
+============================================================
+Flowchart for: ClimbDescentSegment.execute()
+============================================================
+
+[Start]
+   |
+   v
+[Input: helicopter, dt, current_time, current_distance]
+   |
+   v
+[Calculate altitude_change and total segment duration]
+   |
+   v
+[Initialize segment_time = 0, distance_covered = 0]
+   |
+   v
+[WHILE helicopter altitude has not reached target_altitude]
+   |
+   |--> [Calculate actual time step 'dt_actual']
+   |   |
+   |   v
+   |   [Update helicopter altitude based on climb_rate and dt_actual]
+   |   |
+   |   v
+   |   [Set helicopter horizontal speed]
+   |   |
+   |   v
+   |   [Calculate power required for climbing/descending flight (similar to LevelFlight but with climb component in P_induced)]
+   |   |
+   |   v
+   |   < P_total > helicopter.power_available()? >
+   |      |-- Yes --> [Return False, "Power limit exceeded"]
+   |      |
+   |      +-- No --> [Continue]
+   |      |
+   |      v
+   |      [Calculate and subtract fuel burned]
+   |      |
+   |      v
+   |      < Fuel exhausted? >
+   |         |-- Yes --> [Return False, "Fuel exhausted"]
+   |         |
+   |         +-- No --> [Continue]
+   |         |
+   |         v
+   |         [Update distance_covered]
+   |         |
+   |         v
+   |         [Append current state to self.data]
+   |         |
+   |         v
+   |         [Increment segment_time]
+   |
+   +----< [End WHILE loop]
+   |
+   v
+[Set helicopter altitude exactly to target_altitude]
+   |
+   v
+[Update self.distance with total distance covered]
+   |
+   v
+[Return True, ""]
+   |
+   v
+[End]
+
+
+============================================================
+Flowchart for: PayloadChangeSegment.execute()
+============================================================
+
+[Start]
+   |
+   v
+[Input: helicopter, ...]
+   |
+   v
+[Print action (Pickup or Drop) and payload amount]
+   |
+   v
+[Update helicopter.payload by adding self.payload_change]
+   |
+   v
+[Return True, ""]
+   |
+   v
+[End]

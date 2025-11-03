@@ -1,0 +1,45 @@
+============================================================
+Flowchart for: Atmosphere Class
+============================================================
+
+[Start]
+   |
+   v
+[Initialize Atmosphere object with 'altitude']
+   |
+   v
++------------------+
+|   Class Methods  |
++------------------+
+   |
+   |--- [temperature()]
+   |      |
+   |      v
+   |      [Calculate Temperature: T = 288.15 - 0.0065 * altitude]
+   |      |
+   |      v
+   |      [Return T]
+   |
+   |--- [pressure()]
+   |      |
+   |      v
+   |      [Calculate Pressure: P = 101325 * (1 - 0.0065 * altitude / 288.15)^5.2561]
+   |      |
+   |      v
+   |      [Return P]
+   |
+   |--- [density()]
+   |      |
+   |      v
+   |      [Call self.pressure() to get P]
+   |      |
+   |      v
+   |      [Call self.temperature() to get T]
+   |      |
+   |      v
+   |      [Calculate Density: rho = P / (287.05 * T)]
+   |      |
+   |      v
+   |      [Return rho]
+   |
+[End]

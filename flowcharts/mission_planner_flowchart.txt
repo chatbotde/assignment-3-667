@@ -1,0 +1,168 @@
+This file contains flowcharts for the main algorithms in `mission_planner.py`.
+
+============================================================
+Flowchart for: MissionPlanner Class Initialization
+============================================================
+
+[Start]
+   |
+   v
+[Input: helicopter object]
+   |
+   v
+[Store helicopter object]
+   |
+   v
+[Initialize empty lists for segments and history data (time, altitude, fuel, etc.)]
+   |
+   v
+[Set default time step 'dt', mission_failed flag to False, and empty failure_reason]
+   |
+   v
+[End Initialization]
+
+
+============================================================
+Flowchart for: execute_mission()
+============================================================
+
+[Start]
+   |
+   v
+[Initialize current_time = 0, current_distance = 0]
+   |
+   v
+[Print mission execution header and initial helicopter state]
+   |
+   v
+[FOR each 'segment' in the list of segments]
+   |
+   |--> [Print current segment number and name]
+   |   |
+   |   v
+   |   [Call segment.execute(helicopter, ...)]
+   |   |
+   |   v
+   |   < Did the segment execute successfully? >
+   |      |-- No --> [Set mission_failed = True, store failure_reason]
+   |      |           |
+   |      |           v
+   |      |           [Print failure message]
+   |      |           |
+   |      |           v
+   |      |           [Collect data from the failed segment]
+   |      |           |
+   |      |           v
+   |      |           [Return False]
+   |      |
+   |      +-- Yes --> [Update current_time and current_distance from segment results]
+   |                 |
+   |                 v
+   |                 [Collect data from the completed segment using _collect_segment_data()]
+   |                 |
+   |                 v
+   |                 [Store segment boundary for plotting]
+   |                 |
+   |                 v
+   |                 [Print segment completion message]
+   |
+   +----< [End FOR loop]
+   |
+   v
+[Print mission success summary (total time, distance, fuel remaining)]
+   |
+   v
+[Return True]
+   |
+   v
+[End]
+
+
+============================================================
+Flowchart for: _collect_segment_data()
+============================================================
+
+[Start]
+   |
+   v
+[Input: segment object, time_offset, distance_offset]
+   |
+   v
+[Extend the planner's history lists (time, altitude, fuel, etc.) with the data stored in the segment's 'data' dictionary]
+   |
+   v
+[FOR each altitude point in the segment's altitude data]
+   |
+   |--> [Temporarily set helicopter altitude to this point]
+   |   |
+   |   v
+   |   [Calculate the available power at this new altitude]
+   |   |
+   |   v
+   |   [Append the calculated available power to the power_available_history list]
+   |   |
+   |   v
+   |   [Restore helicopter's original altitude]
+   |
+   +----< [End FOR loop]
+   |
+   v
+[End]
+
+
+============================================================
+Flowchart for: plot_results()
+============================================================
+
+[Start]
+   |
+   v
+< Is the time_history list empty? >
+   |-- Yes --> [Return (do nothing)]
+   |
+   +-- No --> [Continue]
+   |
+   v
+[Convert time history from seconds to minutes]
+   |
+   v
+[Create a 4x2 grid of subplots using matplotlib]
+   |
+   v
+[Plot 1: Gross Weight vs. Time]
+   |
+   v
+[Plot 2: Fuel vs. Time]
+   |
+   v
+[Plot 3: Fuel Burn Rate vs. Time]
+   |
+   v
+[Plot 4: Altitude vs. Time]
+   |
+   v
+[Plot 5: Power (Required vs. Available) vs. Time]
+   |
+   v
+[Plot 6: Speed vs. Time]
+   |
+   v
+[Plot 7: Climb Rate vs. Time]
+   |
+   v
+[Plot 8: Distance vs. Time]
+   |
+   v
+[For each plot, add labels, titles, and a grid]
+   |
+   v
+[Draw vertical dashed lines on all plots to indicate segment boundaries]
+   |
+   v
+[Adjust layout for clarity]
+   |
+   v
+[Display the plot window]
+   |
+   v
+[End]

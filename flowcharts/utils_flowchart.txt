@@ -1,0 +1,193 @@
+This file contains flowcharts for the classes and methods in `utils.py`.
+
+============================================================
+Flowchart for: Airfoil Class
+============================================================
+
+[Start]
+   |
+   v
+[Initialize with C_l0, C_la, C_d0, k, alpha_stall]
+   |
+   v
+[Convert alpha_stall to radians]
+   |
+   v
++------------------+
+|   Class Methods  |
++------------------+
+   |
+   |--- [Cl(alpha)]
+   |      |
+   |      v
+   |      < alpha < alpha_stall? >
+   |         |-- Yes --> [effective_alpha = alpha]
+   |         |
+   |         +-- No --> [effective_alpha = alpha_stall]
+   |         |
+   |         v
+   |         [Return C_l0 + C_la * effective_alpha]
+   |
+   |--- [Cd(alpha)]
+   |      |
+   |      v
+   |      [Call self.Cl(alpha) to get current Cl]
+   |      |
+   |      v
+   |      [Return C_d0 + k * Cl^2]
+   |
+[End]
+
+
+============================================================
+Flowchart for: Blade Class
+============================================================
+
+[Start]
+   |
+   v
+[Initialize with m, R, Rcut, c_root, c_tip, theta_root, theta_tip, airfoil]
+   |
+   v
+[Convert theta_root and theta_tip to radians]
+   |
+   v
++------------------+
+|   Class Methods  |
++------------------+
+   |
+   |--- [c(r)]
+   |      |
+   |      v
+   |      [Linearly interpolate chord 'c' at radial position 'r' between c_root and c_tip]
+   |      |
+   |      v
+   |      [Return c]
+   |
+   |--- [theta(r)]
+   |      |
+   |      v
+   |      [Linearly interpolate twist 'theta' at radial position 'r' between theta_root and theta_tip]
+   |      |
+   |      v
+   |      [Return theta]
+   |
+   |--- [I()]
+   |      |
+   |      v
+   |      [Calculate blade flapping moment of inertia 'I' assuming a uniform mass distribution]
+   |      |
+   |      v
+   |      [Return I]
+   |
+[End]
+
+
+============================================================
+Flowchart for: Rotor Class
+============================================================
+
+[Start]
+   |
+   v
+[Initialize with b (blades), omega (RPM), blade object]
+   |
+   v
+[Convert omega from RPM to rad/s]
+   |
+   v
++------------------+
+|   Class Methods  |
++------------------+
+   |
+   |--- [area()]
+   |      |
+   |      v
+   |      [Calculate rotor disk area: pi * R^2]
+   |      |
+   |      v
+   |      [Return area]
+   |
+[End]
+
+
+============================================================
+Flowchart for: Helicopter Class
+============================================================
+
+[Start]
+   |
+   v
+[Initialize with mtow, fuel, sfc, f, lt, speed, altitude, max_power, rotor, etc.]
+   |
+   v
+[Calculate empty_weight]
+   |
+   v
+[Convert sfc to kg/Joule]
+   |
+   v
+[Convert max_power to Watts]
+   |
+   v
++------------------+
+|   Class Methods  |
++------------------+
+   |
+   |--- [gross_weight()] -> [Return empty_weight + fuel + payload]
+   |
+   |--- [drag()]
+   |      |
+   |      v
+   |      [Calculate fuselage drag]
+   |      |
+   |      v
+   |      [FOR each lifting surface] -> [Calculate and add its drag]
+   |      |
+   |      v
+   |      [Return total drag]
+   |
+   |--- [lifting_surface_lift()]
+   |      |
+   |      v
+   |      < speed < 10.0? > -- Yes --> [Return 0.0]
+   |      |
+   |      v
+   |      [Initialize total_lift = 0]
+   |      |
+   |      v
+   |      [FOR each horizontal lifting surface] -> [Calculate its lift and add to total_lift]
+   |      |
+   |      v
+   |      [Return total_lift]
+   |
+   |--- [rotor_thrust_required()]
+   |      |
+   |      v
+   |      [Get weight, drag, and wing_lift]
+   |      |
+   |      v
+   |      [Calculate required vertical force from rotor]
+   |      |
+   |      v
+   |      [Return vector sum of total drag and required vertical force]
+   |
+   |--- [alpha_tpp()]
+   |      |
+   |      v
+   |      [Calculate required vertical force and drag]
+   |      |
+   |      v
+   |      [Return atan2(drag, vertical_force), capped at a max angle]
+   |
+   |--- [power_available()]
+   |      |
+   |      v
+   |      [Calculate air density ratio (current altitude vs. sea level)]
+   |      |
+   |      v
+   |      [Return max_power adjusted for density ratio]
+   |
+   |--- [add_lifting_surface(surface)] -> [Append surface to self.lifting_surfaces list]
+   |
+[End]

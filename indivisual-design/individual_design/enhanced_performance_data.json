@@ -1,0 +1,252 @@
+{
+  "hover": {
+    "altitudes": [
+      0,
+      1000,
+      2000,
+      3000,
+      3500
+    ],
+    "weight_fractions": [
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "performance_matrix": [
+      [
+        {
+          "weight_kg": 3150.0,
+          "disk_loading_N_m2": 174.86671907392724,
+          "power_kW": 365.49038904715013,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 3600.0,
+          "disk_loading_N_m2": 199.84767894163116,
+          "power_kW": 446.54361272592683,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 4050.0,
+          "disk_loading_N_m2": 224.82863880933505,
+          "power_kW": 532.8349031036965,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 4500.0,
+          "disk_loading_N_m2": 249.80959867703893,
+          "power_kW": 624.0636706084454,
+          "power_available_kW": 5229.010911178338
+        }
+      ],
+      [
+        {
+          "weight_kg": 3150.0,
+          "disk_loading_N_m2": 174.86671907392724,
+          "power_kW": 383.67414015314154,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 3600.0,
+          "disk_loading_N_m2": 199.84767894163116,
+          "power_kW": 468.7598957120465,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 4050.0,
+          "disk_loading_N_m2": 224.82863880933505,
+          "power_kW": 559.3443204481091,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 4500.0,
+          "disk_loading_N_m2": 249.80959867703893,
+          "power_kW": 655.1118699611551,
+          "power_available_kW": 5229.010911178338
+        }
+      ],
+      [
+        {
+          "weight_kg": 3150.0,
+          "disk_loading_N_m2": 174.86671907392724,
+          "power_kW": 403.21944069339486,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 3600.0,
+          "disk_loading_N_m2": 199.84767894163116,
+          "power_kW": 492.63967306491367,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 4050.0,
+          "disk_loading_N_m2": 224.82863880933505,
+          "power_kW": 587.8386902909097,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 4500.0,
+          "disk_loading_N_m2": 249.80959867703893,
+          "power_kW": 688.484873366512,
+          "power_available_kW": 5229.010911178338
+        }
+      ],
+      [
+        {
+          "weight_kg": 3150.0,
+          "disk_loading_N_m2": 174.86671907392724,
+          "power_kW": 424.2641234104425,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 3600.0,
+          "disk_loading_N_m2": 199.84767894163116,
+          "power_kW": 518.3513440985644,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 4050.0,
+          "disk_loading_N_m2": 224.82863880933505,
+          "power_kW": 618.51895388312,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 4500.0,
+          "disk_loading_N_m2": 249.80959867703893,
+          "power_kW": 724.4180260204839,
+          "power_available_kW": 5229.010911178338
+        }
+      ],
+      [
+        {
+          "weight_kg": 3150.0,
+          "disk_loading_N_m2": 174.86671907392724,
+          "power_kW": 435.3965908204547,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 3600.0,
+          "disk_loading_N_m2": 199.84767894163116,
+          "power_kW": 531.9526106839332,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 4050.0,
+          "disk_loading_N_m2": 224.82863880933505,
+          "power_kW": 634.748565855088,
+          "power_available_kW": 5229.010911178338
+        },
+        {
+          "weight_kg": 4500.0,
+          "disk_loading_N_m2": 249.80959867703893,
+          "power_kW": 743.4263739360971,
+          "power_available_kW": 5229.010911178338
+        }
+      ]
+    ]
+  },
+  "forward_flight": {
+    "speeds_kmh": [
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "altitude_m": 2000,
+    "performance": [
+      {
+        "speed_kmh": 50,
+        "drag_N": 112.4719007356303,
+        "wing_lift_N": 487.5506018140482,
+        "rotor_thrust_N": 43657.594275035604,
+        "power_kW": 2587.4515205851644,
+        "power_available_kW": 5229.010911178338
+      },
+      {
+        "speed_kmh": 100,
+        "drag_N": 449.8876029425212,
+        "wing_lift_N": 1950.2024072561928,
+        "rotor_thrust_N": 42197.195910959534,
+        "power_kW": 2572.352846901572,
+        "power_available_kW": 5229.010911178338
+      },
+      {
+        "speed_kmh": 150,
+        "drag_N": 1012.2471066206735,
+        "wing_lift_N": 4387.955416326434,
+        "rotor_thrust_N": 39769.928818556735,
+        "power_kW": 2561.544254732603,
+        "power_available_kW": 5229.010911178338
+      },
+      {
+        "speed_kmh": 200,
+        "drag_N": 1799.5504117700848,
+        "wing_lift_N": 7800.809629024771,
+        "rotor_thrust_N": 36388.714670982685,
+        "power_kW": 2567.670707275978,
+        "power_available_kW": 5229.010911178338
+      },
+      {
+        "speed_kmh": 250,
+        "drag_N": 2811.7975183907547,
+        "wing_lift_N": 12188.765045351205,
+        "rotor_thrust_N": 32079.700088391506,
+        "power_kW": 2604.345649927904,
+        "power_available_kW": 5229.010911178338
+      }
+    ]
+  },
+  "trim": {
+    "speed_ms": 55.55555555555556,
+    "altitude_m": 2000,
+    "theta_0_deg": 3.937751606258747,
+    "theta_1c_deg": 2.7055361399490514,
+    "theta_1s_deg": -4.215204623351554,
+    "beta_0_deg": 1.1459155902616465,
+    "alpha_tpp_deg": 2.8346348043425356,
+    "trimmed": true
+  },
+  "power": [
+    {
+      "condition": "Hover SL",
+      "power_required_kW": 624.0636706084454,
+      "power_available_kW": 6000.0,
+      "margin_percent": 89.59893882319258
+    },
+    {
+      "condition": "Hover 2000m",
+      "power_required_kW": 688.484873366512,
+      "power_available_kW": 5229.010911178338,
+      "margin_percent": 86.83336322946465
+    },
+    {
+      "condition": "Hover Ceiling",
+      "power_required_kW": 743.4263739360971,
+      "power_available_kW": 4696.113256202357,
+      "margin_percent": 84.16932613466632
+    },
+    {
+      "condition": "Cruise 150km/h",
+      "power_required_kW": 2561.544254732603,
+      "power_available_kW": 5229.010911178338,
+      "margin_percent": 51.01283400926451
+    },
+    {
+      "condition": "Max Speed 250km/h",
+      "power_required_kW": 2604.345649927904,
+      "power_available_kW": 5229.010911178338,
+      "margin_percent": 50.19429689158892
+    }
+  ],
+  "weight_balance": {
+    "empty_weight_kg": 3300,
+    "fuel_kg": 500,
+    "payload_kg": 700,
+    "gross_weight_kg": 4500,
+    "disk_loading_N_m2": 249.80959867703893,
+    "power_loading_kg_kW": 0.75,
+    "wing_loading_N_m2": 4050.0
+  }
+}
